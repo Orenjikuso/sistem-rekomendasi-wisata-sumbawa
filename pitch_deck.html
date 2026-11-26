@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitch Deck Singkat - Sistem Rekomendasi Wisata KSB (Muhammad Adam Siswantoro)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .slide-container {
+            max-width: 820px;
+            margin: auto;
+            padding: 20px;
+            width: 100%;
+        }
+        .slide {
+            display: none;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 35px 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            min-height: 420px;
+        }
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-badge {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #38bdf8;
+            font-weight: 700;
+        }
+        .slide-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+        .slide-body {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+        .slide-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .btn-custom {
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: 700;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 8px;
+        }
+        .btn-custom:hover {
+            background: #7dd3fc;
+            color: #0f172a;
+        }
+        .btn-outline-custom {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid #475569;
+            padding: 8px 22px;
+            border-radius: 8px;
+        }
+        .btn-outline-custom:hover {
+            background: #334155;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide-container">
+
+    <!-- SLIDE 1 -->
+    <div class="slide active" id="slide-1">
+        <div>
+            <div class="slide-badge mb-2">Slide 1 / 4 &bull; Profil &amp; Judul</div>
+            <h1 class="slide-title">Sistem Rekomendasi Wisata Sumbawa Barat</h1>
+            <p class="text-info fw-bold mb-3">Metode: Content-Based Filtering &amp; Cosine Similarity</p>
+            <div class="slide-body mt-3 p-3 bg-dark border border-secondary rounded">
+                <p class="mb-1"><strong>Nama Mahasiswa:</strong> Muhammad Adam Siswantoro</p>
+                <p class="mb-1"><strong>NIM:</strong> 24.12.3281</p>
+                <p class="mb-1"><strong>Prodi:</strong> S1 Sistem Informasi</p>
+                <p class="mb-0 text-secondary small">Fakultas Ilmu Komputer, Universitas AMIKOM Yogyakarta</p>
+            </div>
+        </div>
+        <div class="text-secondary small mt-3">Tekan &rarr; atau tombol Berikutnya</div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide" id="slide-2">
+        <div>
+            <div class="slide-badge mb-2">Slide 2 / 4 &bull; Data &amp; Alur</div>
+            <h2 class="slide-title">Dataset &amp; Alur Perhitungan</h2>
+            <div class="slide-body mt-3">
+                <ul class="mb-3">
+                    <li><strong>34 Data Wisata Asli:</strong> Pantai, air terjun, pulau savana, dan bukit di Sumbawa Barat.</li>
+                    <li><strong>Atribut yang Dihitung:</strong> Kategori, deskripsi, dan 7&ndash;10 kata kunci (keywords) per tempat.</li>
+                    <li><strong>Alur Sistem:</strong> Preprocessing &rarr; Term Frequency (VSM) &rarr; Cosine Similarity.</li>
+                </ul>
+                <div class="p-2.5 bg-dark border border-secondary rounded text-info small">
+                    &bull; Rekomendasi dinyatakan <strong>Presisi</strong> jika memiliki irisan kata kunci yang cocok dengan objek acuan.
+                </div>
+            </div>
+        </div>
+        <div class="text-secondary small mt-3">Fokus: Logika Perhitungan Bersih &amp; Transparan</div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide" id="slide-3">
+        <div>
+            <div class="slide-badge mb-2">Slide 3 / 4 &bull; Live Demo</div>
+            <h2 class="slide-title">Demo Rekomendasi: Pantai Maluk</h2>
+            <div class="slide-body mt-2">
+                <p class="small text-secondary mb-2">Objek Acuan: <strong>Pantai Maluk</strong> (Surfing, Ombak Kidal, Pasir Putih, Sunset)</p>
+                <div class="p-3 bg-dark border border-secondary rounded">
+                    <p class="text-info fw-bold small mb-2">Top-5 Rekomendasi Riil di Web:</p>
+                    <ol class="mb-0 small text-light">
+                        <li><strong>Pantai Balas Maluk</strong> (62.5%) &rarr; <span class="badge bg-success">Presisi (2 Kw)</span></li>
+                        <li><strong>Pantai Pasir Putih Maluk</strong> (60.5%) &rarr; <span class="badge bg-success">Presisi (3 Kw)</span></li>
+                        <li><strong>Pantai Rantung Sekongkang</strong> (52.6%) &rarr; <span class="badge bg-success">Presisi (4 Kw)</span></li>
+                        <li><strong>Pantai Kertasari</strong> (52.0%) &rarr; <span class="badge bg-success">Presisi (2 Kw)</span></li>
+                        <li><strong>Pantai Tropical</strong> (51.1%) &rarr; <span class="badge bg-success">Presisi (3 Kw)</span></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="text-secondary small mt-3">100% Cocok dengan Tampilan Web</div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide" id="slide-4">
+        <div>
+            <div class="slide-badge mb-2">Slide 4 / 4 &bull; Evaluasi &amp; Penutup</div>
+            <h2 class="slide-title">Hasil Evaluasi Presisi &amp; Akurasi</h2>
+            <div class="slide-body mt-3">
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <div class="p-3 bg-dark border border-secondary rounded text-center">
+                            <div class="text-info small fw-bold">Mean Precision@3</div>
+                            <div class="h3 fw-bold text-white mb-0">73.5%</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 bg-dark border border-secondary rounded text-center">
+                            <div class="text-info small fw-bold">Mean Precision@5</div>
+                            <div class="h3 fw-bold text-white mb-0">67.1%</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 bg-dark border border-secondary rounded text-center">
+                            <div class="text-warning small fw-bold">Mean Absolute Error (MAE)</div>
+                            <div class="h3 fw-bold text-warning mb-0">0.215</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 bg-dark border border-secondary rounded text-center">
+                            <div class="text-success small fw-bold">MAPE</div>
+                            <div class="h3 fw-bold text-success mb-0">21.5%</div>
+                            <div class="small text-success">Prediksi Baik (&lt; 25%)</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="small text-secondary text-center mb-0">&bull; Sistem siap digunakan &bull; Terima kasih &bull;</p>
+            </div>
+        </div>
+        <div class="text-secondary small mt-3">Selesai</div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="slide-controls">
+        <button class="btn btn-outline-custom" id="prevBtn" onclick="changeSlide(-1)">Sebelumnya</button>
+        <div class="text-secondary small">
+            <a href="index.php" class="text-info text-decoration-none me-3" target="_blank">&rarr; Buka Web</a>
+            Slide <span id="currentSlideNum">1</span> dari 4
+        </div>
+        <button class="btn btn-custom" id="nextBtn" onclick="changeSlide(1)">Berikutnya</button>
+    </div>
+
+</div>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = 4;
+
+    function showSlide(n) {
+        if (n < 1) n = 1;
+        if (n > totalSlides) n = totalSlides;
+        currentSlide = n;
+
+        for (let i = 1; i <= totalSlides; i++) {
+            const slide = document.getElementById('slide-' + i);
+            if (i === currentSlide) {
+                slide.classList.add('active');
+            } else {
+                slide.classList.remove('active');
+            }
+        }
+
+        document.getElementById('currentSlideNum').innerText = currentSlide;
+        document.getElementById('prevBtn').disabled = (currentSlide === 1);
+        document.getElementById('nextBtn').innerText = (currentSlide === totalSlides) ? 'Selesai' : 'Berikutnya';
+    }
+
+    function changeSlide(step) {
+        showSlide(currentSlide + step);
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+            changeSlide(1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            changeSlide(-1);
+        }
+    });
+
+    showSlide(1);
+</script>
+
+</body>
+</html>

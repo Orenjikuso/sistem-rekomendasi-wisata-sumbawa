@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animasi Alur Sistem Rekomendasi - FigCraft Pipeline Visualizer</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f1f5f9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+        .header-title {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        .pipeline-card {
+            background: #131b2e;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .node-step {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .node-step.active {
+            border-color: #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            transform: scale(1.03);
+            background: #0f172a;
+        }
+        .node-step.done {
+            border-color: #10b981;
+            opacity: 0.9;
+        }
+        .arrow-connector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 1.5rem;
+            position: relative;
+        }
+        .arrow-connector.flowing {
+            color: #38bdf8;
+            animation: pulseArrow 1s infinite alternate;
+        }
+        @keyframes pulseArrow {
+            from { transform: translateX(0); opacity: 0.5; }
+            to { transform: translateX(6px); opacity: 1; }
+        }
+        .particle-stream {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+            animation: moveStream 2s linear infinite;
+        }
+        @keyframes moveStream {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .step-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .math-box {
+            background: #090d16;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #f59e0b;
+        }
+        .btn-figcraft {
+            background: #0ea5e9;
+            color: #fff;
+            font-weight: 700;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+        .btn-figcraft:hover {
+            background: #38bdf8;
+            color: #0b0f19;
+            transform: translateY(-2px);
+        }
+        .highlight-win {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid #10b981;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .highlight-notice {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar Minimalis -->
+<nav class="navbar navbar-dark bg-dark border-bottom border-secondary mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.php">
+            <i class="fa-solid fa-compass text-info me-2"></i> Sistem Rekomendasi Wisata KSB
+        </a>
+        <div class="d-flex align-items-center gap-2">
+            <a href="index.php" class="btn btn-sm btn-outline-secondary">Katalog Wisata</a>
+            <a href="detail.php?id=1" class="btn btn-sm btn-outline-info">Detail Pantai Maluk</a>
+            <a href="evaluasi.php" class="btn btn-sm btn-outline-secondary">Evaluasi Presisi</a>
+            <a href="pitch_deck.html" class="btn btn-sm btn-outline-warning">Slide Pitch Deck</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- Header Section -->
+    <div class="text-center my-4">
+        <span class="badge bg-info text-dark fw-bold mb-2 px-3 py-1 text-uppercase tracking-wider">
+            <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Visualisasi Alur Logika Sistem (FigCraft Blueprint)
+        </span>
+        <h2 class="header-title">Kenapa Pantai Balas Maluk Ranking #1 &amp; Rantung #3?</h2>
+        <p class="text-secondary max-w-3xl mx-auto small" style="max-width: 750px;">
+            Simulasi visual interaktif yang menunjukkan bagaimana data teks diproses secara <strong>searah (directional)</strong> 
+            mulai dari teks mentah hingga menjadi skor <strong>Cosine Similarity</strong> dan divalidasi oleh <strong>Presisi Keyword</strong>.
+        </p>
+    </div>
+
+    <!-- Kontrol Animasi -->
+    <div class="d-flex justify-content-center align-items-center gap-3 mb-4">
+        <button class="btn btn-figcraft" id="btnPlay" onclick="togglePlayAnimation()">
+            <i class="fa-solid fa-play me-1" id="iconPlay"></i> <span id="textPlay">Mulai Animasi Alur</span>
+        </button>
+        <button class="btn btn-outline-secondary" onclick="nextStep()">
+            Langkah Berikutnya <i class="fa-solid fa-forward-step ms-1"></i>
+        </button>
+        <button class="btn btn-outline-secondary" onclick="resetAnimation()">
+            <i class="fa-solid fa-rotate-left me-1"></i> Reset
+        </button>
+        <a href="diagram_pipeline_figma.svg" download class="btn btn-outline-info">
+            <i class="fa-solid fa-download me-1"></i> Unduh SVG (FigCraft)
+        </a>
+    </div>
+
+    <!-- PIPELINE FLOW ANIMASI (5 NODE SEARAH) -->
+    <div class="pipeline-card mb-4">
+        <div class="row g-2 align-items-center text-center">
+            
+            <!-- NODE 1 -->
+            <div class="col-lg col-md-4">
+                <div class="node-step" id="node-1">
+                    <span class="step-badge">Tahap 1</span>
+                    <h6 class="fw-bold mb-1"><i class="fa-solid fa-database text-info me-1"></i> Input Data</h6>
+                    <small class="text-secondary d-block">Pantai Maluk vs Semua Wisata</small>
+                    <div class="small text-white-50 mt-2" style="font-size: 0.75rem;">Nama, Kategori, Deskripsi, Kata Kunci</div>
+                </div>
+            </div>
+
+            <!-- ARROW 1 -->
+            <div class="col-auto d-none d-lg-block arrow-connector" id="arrow-1">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <!-- NODE 2 -->
+            <div class="col-lg col-md-4">
+                <div class="node-step" id="node-2">
+                    <span class="step-badge">Tahap 2</span>
+                    <h6 class="fw-bold mb-1"><i class="fa-solid fa-filter text-primary me-1"></i> Preprocessing</h6>
+                    <small class="text-secondary d-block">Pembersihan Teks</small>
+                    <div class="small text-white-50 mt-2" style="font-size: 0.75rem;">Case Folding, Hapus Stopwords, Tokenisasi</div>
+                </div>
+            </div>
+
+            <!-- ARROW 2 -->
+            <div class="col-auto d-none d-lg-block arrow-connector" id="arrow-2">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <!-- NODE 3 -->
+            <div class="col-lg col-md-4">
+                <div class="node-step" id="node-3">
+                    <span class="step-badge">Tahap 3</span>
+                    <h6 class="fw-bold mb-1"><i class="fa-solid fa-chart-column text-warning me-1"></i> Vektor VSM</h6>
+                    <small class="text-secondary d-block">Frekuensi Kata (TF)</small>
+                    <div class="small text-white-50 mt-2" style="font-size: 0.75rem;">Mencari Kata Kembar di Kosakata Bersama</div>
+                </div>
+            </div>
+
+            <!-- ARROW 3 -->
+            <div class="col-auto d-none d-lg-block arrow-connector" id="arrow-3">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <!-- NODE 4 -->
+            <div class="col-lg col-md-4">
+                <div class="node-step" id="node-4">
+                    <span class="step-badge">Tahap 4</span>
+                    <h6 class="fw-bold mb-1"><i class="fa-solid fa-calculator text-danger me-1"></i> Cosine Similarity</h6>
+                    <small class="text-secondary d-block">MESIN PERANGKINGAN</small>
+                    <div class="small text-warning mt-2 fw-bold" style="font-size: 0.75rem;">Menentukan Ranking #1 s/d #5</div>
+                </div>
+            </div>
+
+            <!-- ARROW 4 -->
+            <div class="col-auto d-none d-lg-block arrow-connector" id="arrow-4">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <!-- NODE 5 -->
+            <div class="col-lg col-md-4">
+                <div class="node-step" id="node-5">
+                    <span class="step-badge">Tahap 5</span>
+                    <h6 class="fw-bold mb-1"><i class="fa-solid fa-shield-check text-success me-1"></i> Wasit Presisi</h6>
+                    <small class="text-secondary d-block">Uji Relevansi Keyword</small>
+                    <div class="small text-success mt-2 fw-bold" style="font-size: 0.75rem;">&ge; 1 Keyword Cocok = PRESISI</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DETAIL PENJELASAN INTERAKTIF LANGKAH BERJALAN -->
+    <div class="pipeline-card mb-4" id="explanation-box">
+        <div class="d-flex align-items-center justify-content-between border-bottom border-secondary pb-3 mb-3">
+            <h5 class="fw-bold mb-0 text-info" id="exp-title">
+                <i class="fa-solid fa-circle-info me-2"></i> Langkah 1: Input Dokumen Teks Mentah
+            </h5>
+            <span class="badge bg-secondary" id="exp-counter">Langkah 1 dari 5</span>
+        </div>
+        <div id="exp-content" class="small text-secondary" style="line-height: 1.7; font-size: 0.95rem;">
+            Tekan tombol <strong>"Mulai Animasi Alur"</strong> atau <strong>"Langkah Berikutnya"</strong> di atas untuk melihat bagaimana kata-kata teks diproses hingga membuktikan kenapa Pantai Balas Maluk mendapat skor lebih tinggi daripada Pantai Rantung.
+        </div>
+    </div>
+
+    <!-- KARTU BEDAH MATEMATIKA: BALAS MALUK VS RANTUNG SEKONGKANG -->
+    <div class="row g-4">
+        
+        <!-- KOLOM 1: PANTAI BALAS MALUK -->
+        <div class="col-md-6">
+            <div class="pipeline-card h-100 border-success">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-success">RANKING #1 DI APLIKASI WEB</span>
+                    <span class="text-success fw-bold font-monospace">Skor: 0.6255 (62.5%)</span>
+                </div>
+                <h5 class="fw-bold text-white mb-2">Pantai Balas Maluk</h5>
+                <p class="small text-secondary mb-3">
+                    Kategori: <em>Pantai &amp; Alam</em> &bull; Lokasi: <strong>Kecamatan Maluk</strong>
+                </p>
+
+                <div class="highlight-win mb-3 small">
+                    <strong class="text-success"><i class="fa-solid fa-circle-check me-1"></i> Kenapa Skor Cosine-nya Menang (0.6255)?</strong>
+                    <div class="text-light mt-1">
+                        Karena Pantai Balas berada di <strong>kecamatan yang sama (Maluk)</strong>. Kata <code class="text-info">maluk</code> muncul 4 kali di Pantai Maluk dan 4 kali di Balas Maluk (Dot Product = <strong>+16 poin</strong>!).
+                    </div>
+                </div>
+
+                <div class="math-box mb-3">
+                    <div class="text-white-50 mb-1">&bull; Kata Kembar yang Ditemukan (10 Kata):</div>
+                    <div class="text-warning">pantai (4&times;5=20), maluk (4&times;4=16), ombak (1&times;2=2), pasir (1&times;2=2), putih (1&times;2=2), teluk, air, kecamatan, laut, alami</div>
+                    <div class="text-white mt-2 border-top border-secondary pt-1">
+                        <strong>Dot Product Total: 95</strong> | Mag B: 12.08<br>
+                        Cosine = 95 / (12.57 &times; 12.08) = <strong>0.6255</strong>
+                    </div>
+                </div>
+
+                <div class="p-2 bg-dark rounded border border-secondary text-secondary small">
+                    <strong class="text-white">Uji Presisi Keyword:</strong> Cocok 2 keyword (<code class="text-success">pantai</code>, <code class="text-success">pasir putih</code>) &rarr; <span class="badge bg-success">&ge; 1 Cocok = PRESISI (VALID)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- KOLOM 2: PANTAI RANTUNG SEKONGKANG -->
+        <div class="col-md-6">
+            <div class="pipeline-card h-100 border-info">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-info text-dark">RANKING #3 DI APLIKASI WEB</span>
+                    <span class="text-info fw-bold font-monospace">Skor: 0.5258 (52.6%)</span>
+                </div>
+                <h5 class="fw-bold text-white mb-2">Pantai Rantung Sekongkang</h5>
+                <p class="small text-secondary mb-3">
+                    Kategori: <em>Pantai &amp; Surfing</em> &bull; Lokasi: <strong>Kecamatan Sekongkang</strong>
+                </p>
+
+                <div class="highlight-notice mb-3 small">
+                    <strong class="text-warning"><i class="fa-solid fa-triangle-exclamation me-1"></i> Kenapa Kalah Skor (0.5258) Walau Keyword Cocok 4?</strong>
+                    <div class="text-light mt-1">
+                        Pantai Rantung ada di <strong>Kecamatan Sekongkang</strong>. Jadi dia <strong>TIDAK PUNYA</strong> kata <code class="text-danger">maluk</code> (0 poin). Kata bentang alam seperti <em>teluk</em> dan <em>alami</em> juga tidak ada di deskripsinya.
+                    </div>
+                </div>
+
+                <div class="math-box mb-3">
+                    <div class="text-white-50 mb-1">&bull; Kata Kembar yang Ditemukan (13 Kata):</div>
+                    <div class="text-warning">pantai, surfing, ombak, pasir, putih, sunset, pesisir, sumbawa, barat, peselancar...</div>
+                    <div class="text-white mt-2 border-top border-secondary pt-1">
+                        <strong>Dot Product Total: 69</strong> | Mag B: 10.44<br>
+                        Cosine = 69 / (12.57 &times; 10.44) = <strong>0.5258</strong>
+                    </div>
+                </div>
+
+                <div class="p-2 bg-dark rounded border border-secondary text-secondary small">
+                    <strong class="text-white">Uji Presisi Keyword:</strong> Cocok 4 keyword (<code class="text-success">pantai, surfing, pasir putih, sunset</code>) &rarr; <span class="badge bg-success">&ge; 1 Cocok = PRESISI (VALID)</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- KESIMPULAN INTI LOGIKA SISTEM (BAHASA MAHASISWA) -->
+    <div class="pipeline-card mt-4 border-primary">
+        <h5 class="fw-bold text-info mb-2"><i class="fa-solid fa-lightbulb text-warning me-2"></i> Rangkuman Inti untuk Mahasiswa:</h5>
+        <div class="small text-secondary" style="line-height: 1.8;">
+            <p class="mb-2">
+                1. <strong>Fungsi Cosine Similarity = Menentukan Siapa Juara #1, #2, #3:</strong><br>
+                Mesin Cosine Similarity tidak hanya melihat kata kunci, melainkan <strong>membaca seluruh kalimat teks</strong>. Karena Pantai Balas Maluk berada di kecamatan yang sama dan mendeskripsikan teluk pasir putih alami, kata-katanya sangat banyak yang kembar dengan Pantai Maluk, sehingga menghasilkan skor kemiripan <strong>0.6255</strong> (menang atas Rantung yang berjarak di Sekongkang dengan skor 0.5258).
+            </p>
+            <p class="mb-0">
+                2. <strong>Fungsi Presisi Keyword = Sebagai Wasit / Penguji (Bukan untuk Ranking):</strong><br>
+                Dosen memberikan instruksi kata kunci sebagai alat validasi: <em>"Apakah hasil rekomendasi Cosine Similarity itu relevan atau salah rekomendasi?"</em>. Standar temu balik informasi (Information Retrieval) menyatakan jika minimal ada 1 kata kunci yang cocok (&ge; 1), maka rekomendasi dinyatakan <strong>PRESISI (RELEVAN)</strong>. Baik Balas Maluk (2 cocok) maupun Rantung (4 cocok) <strong>keduanya sama-sama LULUS UJI PRESISI</strong>.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let currentStep = 1;
+    const maxSteps = 5;
+    let autoInterval = null;
+
+    const stepData = [
+        {
+            title: "Langkah 1: Input Dokumen Teks Mentah",
+            desc: "Sistem mengambil data objek acuan <strong>(Pantai Maluk)</strong> dan membandingkannya terhadap seluruh 33 destinasi wisata lainnya. Teks yang diambil mencakup <em>Nama Wisata, Kategori, Kata Kunci,</em> dan <em>Deskripsi Lengkap</em>."
+        },
+        {
+            title: "Langkah 2: Preprocessing Teks (Pembersihan)",
+            desc: "Seluruh teks diubah menjadi huruf kecil (<em>case folding</em>), tanda baca dihilangkan, dan kata-kata hubung umum seperti 'dan', 'yang', 'di', 'ke' (<em>stopwords</em>) dihapus agar hanya menyisakan kata-kata bermakna karakteristik tempat."
+        },
+        {
+            title: "Langkah 3: Vektor VSM (Frekuensi Kata)",
+            desc: "Sistem menghitung berapa kali setiap kata muncul (<em>Term Frequency</em>). Kata <strong>'maluk'</strong> muncul 4 kali di Pantai Maluk dan 4 kali di Pantai Balas Maluk. Sedangkan di Pantai Rantung Sekongkang, kata 'maluk' bernilai 0 karena Rantung berada di Sekongkang."
+        },
+        {
+            title: "Langkah 4: Rumus Cosine Similarity (PENENTU RANKING)",
+            desc: "<strong>Di sinilah ranking ditentukan!</strong> Sistem mengalikan pasangan kata yang kembar (<em>Dot Product</em>) lalu membaginya dengan panjang vektor dokumen. Hasilnya: Pantai Balas Maluk mendapat Dot Product 95 (Skor: <strong>0.6255</strong>), sedangkan Pantai Rantung mendapat Dot Product 69 (Skor: <strong>0.5258</strong>). Karena 0.6255 &gt; 0.5258, maka <strong>Balas Maluk resmi jadi Ranking #1 dan Rantung Ranking #3</strong>."
+        },
+        {
+            title: "Langkah 5: Evaluasi Presisi Keyword (WASIT PENGUJI)",
+            desc: "Setelah ranking terbentuk dari rumus Cosine, barulah sistem mengecek atribut kata kunci sebagai <strong>Ground Truth / Wasit</strong>. Karena Pantai Balas punya 2 kata kunci cocok (&ge; 1) dan Pantai Rantung punya 4 kata kunci cocok (&ge; 1), maka <strong>KEDUA-DUANYA DINYATAKAN PRESISI / RELEVAN</strong>. Jumlah kata kunci berfungsi sebagai bukti pengujian keakuratan, bukan pengatur urutan juara."
+        }
+    ];
+
+    function updateStepUI() {
+        for (let i = 1; i <= maxSteps; i++) {
+            const node = document.getElementById('node-' + i);
+            const arrow = document.getElementById('arrow-' + i);
+
+            if (i < currentStep) {
+                node.className = 'node-step done';
+                if (arrow) arrow.className = 'col-auto d-none d-lg-block arrow-connector';
+            } else if (i === currentStep) {
+                node.className = 'node-step active';
+                if (arrow) arrow.className = 'col-auto d-none d-lg-block arrow-connector flowing';
+            } else {
+                node.className = 'node-step';
+                if (arrow) arrow.className = 'col-auto d-none d-lg-block arrow-connector';
+            }
+        }
+
+        document.getElementById('exp-title').innerHTML = '<i class="fa-solid fa-circle-check text-info me-2"></i> ' + stepData[currentStep - 1].title;
+        document.getElementById('exp-content').innerHTML = stepData[currentStep - 1].desc;
+        document.getElementById('exp-counter').innerText = 'Langkah ' + currentStep + ' dari ' + maxSteps;
+    }
+
+    function nextStep() {
+        currentStep++;
+        if (currentStep > maxSteps) currentStep = 1;
+        updateStepUI();
+    }
+
+    function resetAnimation() {
+        clearInterval(autoInterval);
+        autoInterval = null;
+        document.getElementById('iconPlay').className = 'fa-solid fa-play me-1';
+        document.getElementById('textPlay').innerText = 'Mulai Animasi Alur';
+        currentStep = 1;
+        updateStepUI();
+    }
+
+    function togglePlayAnimation() {
+        if (autoInterval) {
+            clearInterval(autoInterval);
+            autoInterval = null;
+            document.getElementById('iconPlay').className = 'fa-solid fa-play me-1';
+            document.getElementById('textPlay').innerText = 'Lanjutkan Animasi';
+        } else {
+            document.getElementById('iconPlay').className = 'fa-solid fa-pause me-1';
+            document.getElementById('textPlay').innerText = 'Jeda Animasi';
+            autoInterval = setInterval(() => {
+                nextStep();
+            }, 3000);
+        }
+    }
+
+    // Inisialisasi awal
+    updateStepUI();
+</script>
+
+</body>
+</html>

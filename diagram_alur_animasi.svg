@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0b0f19; }
+      .card { fill: #131b2e; stroke: #334155; stroke-width: 2; rx: 12; }
+      .card-active { fill: #0f172a; stroke: #38bdf8; stroke-width: 3; rx: 12; }
+      .title { fill: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: bold; }
+      .subtitle { fill: #94a3b8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; }
+      .badge-text { fill: #38bdf8; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: bold; }
+      .math-text { fill: #f59e0b; font-family: monospace; font-size: 11px; }
+      .flow-arrow { stroke: #38bdf8; stroke-width: 3; fill: none; stroke-linecap: round; stroke-dasharray: 6 6; animation: dash 1.5s linear infinite; }
+      .pulse-dot { fill: #38bdf8; }
+      @keyframes dash {
+        to { stroke-dashoffset: -24; }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.8" />
+    </linearGradient>
+  </defs>
+
+  <!-- BACKGROUND -->
+  <rect width="1200" height="450" class="bg" />
+
+  <!-- HEADER -->
+  <text x="600" y="45" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="bold" letter-spacing="2">FIGCRAFT / FIGMA PIPELINE BLUEPRINT</text>
+  <text x="600" y="75" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="bold">Alur Pemrosesan Searah: Cosine Similarity vs Evaluasi Presisi</text>
+
+  <!-- FLOW PATH DASHED ANIMATED LINE -->
+  <path d="M 120 220 L 1080 220" class="flow-arrow" />
+
+  <!-- STAGE 1: INPUT DATA -->
+  <g transform="translate(40, 130)">
+    <rect width="180" height="180" class="card" />
+    <rect x="15" y="15" width="60" height="20" rx="10" fill="rgba(56, 189, 248, 0.15)" />
+    <text x="45" y="29" text-anchor="middle" class="badge-text">TAHAP 1</text>
+    <text x="15" y="60" class="title">Input Dokumen</text>
+    <text x="15" y="80" class="subtitle">Pantai Maluk (Acuan)</text>
+    <text x="15" y="98" class="subtitle">vs 33 Objek Wisata Lain</text>
+    <line x1="15" y1="115" x2="165" y2="115" stroke="#334155" stroke-width="1" />
+    <text x="15" y="135" class="math-text">Nama + Kategori +</text>
+    <text x="15" y="155" class="math-text">Keywords + Deskripsi</text>
+  </g>
+
+  <!-- ARROW 1 -> 2 -->
+  <path d="M 225 220 L 265 220" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)" />
+
+  <!-- STAGE 2: PREPROCESSING -->
+  <g transform="translate(275, 130)">
+    <rect width="180" height="180" class="card" />
+    <rect x="15" y="15" width="60" height="20" rx="10" fill="rgba(56, 189, 248, 0.15)" />
+    <text x="45" y="29" text-anchor="middle" class="badge-text">TAHAP 2</text>
+    <text x="15" y="60" class="title">Preprocessing</text>
+    <text x="15" y="80" class="subtitle">1. Case Folding</text>
+    <text x="15" y="98" class="subtitle">2. Hapus Tanda Baca</text>
+    <text x="15" y="116" class="subtitle">3. Stopwords Removal</text>
+    <line x1="15" y1="128" x2="165" y2="128" stroke="#334155" stroke-width="1" />
+    <text x="15" y="148" class="math-text">Hapus: dan, yang, di</text>
+    <text x="15" y="165" class="subtitle">Sisa: term bermakna</text>
+  </g>
+
+  <!-- ARROW 2 -> 3 -->
+  <path d="M 460 220 L 500 220" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)" />
+
+  <!-- STAGE 3: VECTOR SPACE MODEL -->
+  <g transform="translate(510, 130)">
+    <rect width="180" height="180" class="card" />
+    <rect x="15" y="15" width="60" height="20" rx="10" fill="rgba(56, 189, 248, 0.15)" />
+    <text x="45" y="29" text-anchor="middle" class="badge-text">TAHAP 3</text>
+    <text x="15" y="60" class="title">Vektor VSM (TF)</text>
+    <text x="15" y="80" class="subtitle">Term Frequency Kata</text>
+    <line x1="15" y1="95" x2="165" y2="95" stroke="#334155" stroke-width="1" />
+    <text x="15" y="115" class="math-text">'maluk' : 4x (Maluk)</text>
+    <text x="15" y="133" class="math-text">'maluk' : 4x (Balas)</text>
+    <text x="15" y="151" class="math-text">'maluk' : 0x (Rantung)</text>
+    <text x="15" y="169" class="subtitle">*Rantung di Sekongkang</text>
+  </g>
+
+  <!-- ARROW 3 -> 4 -->
+  <path d="M 695 220 L 735 220" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)" />
+
+  <!-- STAGE 4: COSINE SIMILARITY (MESIN RANKING) -->
+  <g transform="translate(745, 130)">
+    <rect width="190" height="180" class="card-active" />
+    <rect x="15" y="15" width="100" height="20" rx="10" fill="#f59e0b" />
+    <text x="65" y="29" text-anchor="middle" fill="#000" font-family="sans-serif" font-size="10" font-weight="bold">MESIN RANKING</text>
+    <text x="15" y="60" class="title">Cosine Similarity</text>
+    <text x="15" y="80" class="subtitle">Dot Product / MagA*MagB</text>
+    <line x1="15" y1="95" x2="175" y2="95" stroke="#334155" stroke-width="1" />
+    <text x="15" y="115" fill="#10b981" font-family="sans-serif" font-size="11" font-weight="bold">#1 Balas: 0.6255 (62%)</text>
+    <text x="15" y="133" fill="#cbd5e1" font-family="sans-serif" font-size="11">#2 Pasir Putih: 0.6047</text>
+    <text x="15" y="151" fill="#38bdf8" font-family="sans-serif" font-size="11" font-weight="bold">#3 Rantung: 0.5258 (52%)</text>
+    <text x="15" y="169" class="subtitle">*Ranking dari Seluruh Teks</text>
+  </g>
+
+  <!-- ARROW 4 -> 5 -->
+  <path d="M 940 220 L 975 220" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)" />
+
+  <!-- STAGE 5: EVALUASI PRESISI KEYWORD (WASIT PENGUJI) -->
+  <g transform="translate(985, 130)">
+    <rect width="175" height="180" class="card" stroke="#10b981" />
+    <rect x="15" y="15" width="85" height="20" rx="10" fill="rgba(16, 185, 129, 0.2)" />
+    <text x="57" y="29" text-anchor="middle" fill="#10b981" font-family="sans-serif" font-size="10" font-weight="bold">WASIT PENGUJI</text>
+    <text x="15" y="60" class="title">Presisi Keyword</text>
+    <text x="15" y="80" class="subtitle">Syarat Relevan: &gt;= 1 Kw</text>
+    <line x1="15" y1="95" x2="160" y2="95" stroke="#334155" stroke-width="1" />
+    <text x="15" y="115" fill="#10b981" font-family="sans-serif" font-size="11">&#x2714; Balas: 2 Kw (VALID)</text>
+    <text x="15" y="133" fill="#10b981" font-family="sans-serif" font-size="11">&#x2714; Pasir P: 3 Kw (VALID)</text>
+    <text x="15" y="151" fill="#10b981" font-family="sans-serif" font-size="11">&#x2714; Rantung: 4 Kw (VALID)</text>
+    <text x="15" y="169" fill="#10b981" font-family="sans-serif" font-size="11">&#x2714; Tropical: 3 Kw (VALID)</text>
+  </g>
+
+  <!-- BOTTOM EXPLANATION BANNER -->
+  <g transform="translate(40, 335)">
+    <rect width="1120" height="90" rx="10" fill="#090d16" stroke="#1e293b" />
+    <text x="25" y="30" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="bold">INTI PERBEDAAN COSINE RANKING VS EVALUASI PRESISI:</text>
+    <text x="25" y="55" fill="#cbd5e1" font-family="sans-serif" font-size="11">
+      1. <tspan fill="#f59e0b" font-weight="bold">Cosine Similarity</tspan> adalah MESIN PERANGKINGAN (Rank #1 s/d #5) yang menghitung kemiripan seluruh kalimat teks (sehingga Balas Maluk menang karena kesamaan kata 'maluk' &amp; teluk pantai).
+    </text>
+    <text x="25" y="75" fill="#cbd5e1" font-family="sans-serif" font-size="11">
+      2. <tspan fill="#10b981" font-weight="bold">Presisi Keyword</tspan> adalah WASIT / ALAT UJI (Ground Truth) untuk mengecek apakah rekomendasi Cosine itu valid (&gt;= 1 kata kunci cocok). Baik Balas Maluk maupun Rantung KEDUANYA LULUS VALID!
+    </text>
+  </g>
+
+  <!-- MOVING PARTICLE SIMULATION -->
+  <circle r="4" class="pulse-dot">
+    <animateMotion path="M 120 220 L 1080 220" dur="4s" repeatCount="indefinite" />
+  </circle>
+  <circle r="3" fill="#818cf8">
+    <animateMotion path="M 120 220 L 1080 220" dur="4s" begin="1.5s" repeatCount="indefinite" />
+  </circle>
+</svg>
